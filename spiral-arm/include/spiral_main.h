@@ -10,6 +10,7 @@
 
 # include <spiral_graphics.h>
 # include <spiral_event.h>
+# include <spiral_panel.h>
 
 namespace spiral {
 
@@ -19,6 +20,7 @@ namespace spiral {
     class Camera;
     class Scene;
     class Sprite;
+    class Panel;
     enum class Event;
     struct EventTrigger;
 
@@ -53,9 +55,10 @@ namespace spiral {
         int tilecount;
 
         public:
-        spiral::Scene* scene = nullptr;
-        spiral::Camera* camera;
+        std::optional<spiral::Scene*> scene;
+        std::optional<spiral::Camera*> camera;
         std::vector<spiral::Sprite*> players;
+        std::vector<spiral::Panel> panels;
 
         bool update ();
         void preloadData ();

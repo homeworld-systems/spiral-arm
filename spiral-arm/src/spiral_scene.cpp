@@ -10,7 +10,7 @@ void spiral::DestroyScene (spiral::Scene* &scene) {
 }
 
 void spiral::SetScene (spiral::Scene* &scene, spiral::Window* window) {
-    DestroyScene(window->scene);
+    DestroyScene(*(window->scene));
     window->scene = scene;
     scene->scene_init(window);
 }

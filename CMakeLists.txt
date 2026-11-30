@@ -48,6 +48,7 @@ add_library(spiral-arm STATIC
     spiral-arm/src/spiral_main.cpp
     spiral-arm/src/spiral_scene.cpp
     spiral-arm/src/spiral_graphics.cpp
+    spiral-arm/src/spiral_panel.cpp
 )
 
 # Library linking

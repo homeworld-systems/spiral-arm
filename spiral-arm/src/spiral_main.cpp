@@ -58,10 +58,12 @@ bool spiral::Window::update () {
 
     }
 
-    for (int i = 0; i < scene->map->width * scene->map->height; i++) {
-        int x = i % scene->map->width * spiral::TILE_SIZE;
-        int y = i / scene->map->width * spiral::TILE_SIZE;
-        spiral::Blit(x, y, tiledata[scene->map->tiles[i]], false, this); // whoops
+    if (scene) {
+        for (int i = 0; i < (*scene)->map->width * (*scene)->map->height; i++) {
+            int x = i % (*scene)->map->width * spiral::TILE_SIZE;
+            int y = i / (*scene)->map->width * spiral::TILE_SIZE;
+            spiral::Blit(x, y, tiledata[(*scene)->map->tiles[i]], false, this); // whoops
+        }
     }
 
     // DRAW SPRITES
@@ -105,8 +107,8 @@ void spiral::Window::tick () {
 void spiral::Window::gracefulExit () {
 
     // Destroy all game constructs.
-    DestroyScene(scene);
-    DestroyCamera(camera);
+    DestroyScene(*scene);
+    DestroyCamera(*camera);
     
     delete buffer;
 

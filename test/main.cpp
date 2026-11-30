@@ -2,8 +2,25 @@
 # include <spiral_scene.h>
 # include <spiral_graphics.h>
 # include <spiral_event.h>
+# include <spiral_panel.h>
 
 # include <cstdio>
+
+namespace mainmenu {
+
+    void scr_frame (spiral::Window* window) {
+
+    }
+
+    void scr_tick (spiral::Window* window) {
+
+    }
+
+    void scr_init (spiral::Window* window) {
+        spiral::Panel p = spiral::Panel(40, 40);
+        spiral::AddPanel(p, window);
+    }
+}
 
 namespace chapter2 {
 
@@ -102,7 +119,8 @@ int main () {
     spiral::Image** tiles = spiral::Subdivide(tilemap, num, 0, 0, 20, 20);
     spiral::LoadTileData(tiles, num, window);
     spiral::DestroyImage(tilemap);
-    spiral::SwitchChapter(chapter1::scr_init, chapter1::scr_frame, chapter1::scr_tick, window);
+    spiral::SwitchChapter(mainmenu::scr_init, mainmenu::scr_frame, mainmenu::scr_tick, window);
+    // spiral::SwitchChapter(chapter1::scr_init, chapter1::scr_frame, chapter1::scr_tick, window);
     spiral::Start(window);
 
     return 0;
