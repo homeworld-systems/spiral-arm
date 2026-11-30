@@ -17,7 +17,7 @@ namespace mainmenu {
     }
 
     void scr_init (spiral::Window* window) {
-        spiral::Panel p = spiral::Panel(40, 40);
+        spiral::Panel p = spiral::Panel(100, 100, 40, 40);
         spiral::AddPanel(p, window);
     }
 }

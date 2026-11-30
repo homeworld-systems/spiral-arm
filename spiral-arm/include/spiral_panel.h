@@ -22,19 +22,26 @@ namespace spiral {
 
     struct UIElement {
 
+        int x;
+        int y;
         int width;
         int height;
         UIStyle style;
 
         public:
-        UIElement (int w, int h) : width(w), height(h) {}
+        UIElement (int h, int k, int w, int e) : x(h), y(k), width(w), height(e), style({
+            0xFFFFFFFF,
+            0xFF000000,
+            2, 0xFFFFFFFF,
+            0, 0x00000000
+        }) {}
 
     };
 
     struct Panel : public UIElement {
 
         public:
-        Panel (int w, int h) : UIElement(w, h) {}
+        Panel (int h, int k, int w, int e) : UIElement(h, k, w, e) {}
 
     };
 
