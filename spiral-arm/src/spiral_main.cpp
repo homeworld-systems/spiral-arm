@@ -65,12 +65,6 @@ bool spiral::Window::update () {
             spiral::Blit(x, y, tiledata[(*scene)->map->tiles[i]], false, this); // whoops
         }
     }
-    
-    for (int i = 0; i < panels.size(); i++) {
-        spiral::Panel panel = panels[i];
-        spiral::DrawRectangle(panel.x - panel.style.outlineWeight, panels[i].y - panel.style.outlineWeight, panels[i].width + (2 * panel.style.outlineWeight), panels[i].height + (2 * panel.style.outlineWeight), panels[i].style.outlineColor, this);
-        spiral::DrawRectangle(panel.x, panels[i].y, panels[i].width, panels[i].height, panels[i].style.backgroundColor, this);
-    }
 
     // DRAW SPRITES
 
@@ -113,8 +107,8 @@ void spiral::Window::tick () {
 void spiral::Window::gracefulExit () {
 
     // Destroy all game constructs.
-    DestroyScene(*scene);
-    DestroyCamera(*camera);
+    if (scene.has_value()) DestroyScene(*scene);
+    if (camera.has_value()) DestroyCamera(*camera);
     
     delete buffer;
 

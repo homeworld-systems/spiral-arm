@@ -15,9 +15,12 @@ namespace spiral {
         uint16_t* tiles;
         uint8_t* terrain;
         
-        Map(const int w, const int h) : width(w), height(h) {}
+        Map (const int w, const int h) : width(w), height(h) {}
 
     };
+
+    spiral::Map GenerateMap (const uint8_t* bytes);
+    spiral::Map LoadMapFromSource (const char* src);
 
     // it's time to make a scene.
     void CreateScene (spiral::Scene* &scene, int width, int height, spiral::Map* map, void (*init)(spiral::Window*));
