@@ -7,7 +7,7 @@ spiral::Map spiral::GenerateMap (const uint8_t* bytes) {
     const uint8_t abracadabra[4] = {'N', 'O', 'E', 'L'};
 
     if (std::memcmp(open_sesame, bytes, sizeof(open_sesame)) != 0) {
-        SDL_Log("[WARN] Map data missing proper header. Wrong file?");
+        spiral::PrintWarn("Map data missing proper header. Wrong file?");
         return spiral::Map(0, 0);
     }
 
@@ -28,7 +28,7 @@ spiral::Map spiral::GenerateMap (const uint8_t* bytes) {
 
     int footer_matches = std::memcmp(abracadabra, footer_start, sizeof(abracadabra));
     if (footer_matches != 0) {
-        SDL_Log("[WARN] Map data missing footer!");
+        spiral::PrintWarn("Map data missing footer!");
         return spiral::Map(0, 0);
     }
 
@@ -45,8 +45,8 @@ spiral::Map spiral::LoadMapFromSource(const char* src) {
 
     FILE* file = std::fopen(src, "rb"); // r = read-only, b = binary
     if (!file) {
+        spiral::PrintWarn("Tile map file not found.");
         return spiral::Map(0, 0);
-        SDL_Log("[WARN] Tile map file not found.");
     }
 
     std::fseek(file, 0, SEEK_END);
@@ -55,7 +55,7 @@ spiral::Map spiral::LoadMapFromSource(const char* src) {
 
     if (size <= 0) {
         std::fclose(file);
-        SDL_Log("[WARN] Tile map file not loaded.");
+        spiral::PrintWarn("Tile map file not loaded.");
         return spiral::Map(0, 0);
     }
 

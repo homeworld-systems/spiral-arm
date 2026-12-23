@@ -14,6 +14,19 @@
 # include <spiral_event.h>
 # include <spiral_constants.h>
 
+
+void spiral::PrintWarn (const char* msg) {
+    std::cout << "[WARN] " << msg << "\n";
+}
+
+void spiral::PrintInfo (const char* msg) {
+    std::cout << "[INFO] " << msg << "\n";
+}
+
+void spiral::PrintDebug (const char* msg) {
+    std::cout << "[DEBUG] " << msg << "\n";
+}
+
 void spiral::InitWindow (spiral::Window* &window, int width, int height, int scale, const char* name) {
 
     printf("SPIRAL ARM.\n");

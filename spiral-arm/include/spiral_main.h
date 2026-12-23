@@ -108,6 +108,10 @@ namespace spiral {
     void Start (spiral::Window* window);
     void SwitchChapter (void (*chapter_init)(spiral::Window*), void (*chapter_frame)(spiral::Window*), void (*chapter_tick)(spiral::Window*), spiral::Window* window);
 
+    void PrintWarn (const char* msg);
+    void PrintInfo (const char* msg);
+    void PrintDebug (const char* msg);
+
 }
 
 # endif
