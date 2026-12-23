@@ -50,8 +50,9 @@ bool spiral::Window::update () {
             return false;
 
         if (e.type == SDL_EVENT_KEY_DOWN) {
-
-            event_queue.insert({spiral::Event::EVENT_KEYDOWN, &(e.key.key)});
+            
+            uint32_t* keycode = new uint32_t(e.key.key);
+            event_queue.insert({spiral::Event::EVENT_KEYDOWN, keycode});
 
         }
 
