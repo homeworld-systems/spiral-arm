@@ -28,7 +28,6 @@ namespace spiral {
 
     void SetScene (spiral::Scene* &scene, spiral::Window* window);
 
-    void CreateSprite (spiral::Sprite* &sprite, int h, int k);
     void DestroySprite (spiral::Sprite* &sprite);
  
     void AddSprite (spiral::Sprite* sprite, spiral::Scene* scene);
@@ -60,12 +59,14 @@ namespace spiral {
     class Sprite {
 
         public:
+        Image texture;
         int x;
         int y;
 
-        Sprite (int h, int k) : x(h), y(k) {}
+        // std::optional<Collision> collision;
+        // std::optional<Statistics> stats;
 
-        friend void spiral::CreateSprite(spiral::Sprite* &sprite, int h, int k);
+        Sprite (Image t, int h, int k) : texture(t), x(h), y(k) {}
 
     };
 

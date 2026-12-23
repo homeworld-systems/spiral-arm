@@ -26,11 +26,7 @@ namespace spiral {
          
         Image () : width(0), height(0), pixels(nullptr) {}
         Image (int w, int h, Color* p) : width(w), height(h), pixels(p) {}
-
-        ~Image () {
-            delete[] pixels;
-        }
-
+        
     };
 
     struct Animation {
@@ -43,7 +39,7 @@ namespace spiral {
 
     };
 
-    Image* SolidImage (int width, int height, Color color);
+    Image SolidImage (int width, int height, Color color);
     Image** Subdivide (Image* src, int& number, int dx, int dy, int width, int height);
 
     Image* LoadFromSource (const char* src);

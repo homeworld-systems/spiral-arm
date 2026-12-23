@@ -87,11 +87,6 @@ void spiral::SetScene (spiral::Scene* &scene, spiral::Window* window) {
     scene->scene_init(window);
 }
 
-// uses ref to pointer since it's creating/destroying
-void spiral::CreateSprite (spiral::Sprite* &sprite, int h, int k) {
-    sprite = new Sprite(h, k);
-}
-
 void spiral::DestroySprite (spiral::Sprite* &sprite) {
     delete sprite;
     sprite = nullptr;

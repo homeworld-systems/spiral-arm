@@ -58,7 +58,7 @@ namespace chapter1 {
 
         spiral::Camera* camera;
         spiral::Scene* scene_test;
-        spiral::Sprite* chara;
+        spiral::Sprite* chara = new spiral::Sprite(spiral::SolidImage(20, 20, spiral::COLOR_BLUE), 0, 0);
 
 
         // const uint8_t data[] = {
@@ -84,7 +84,6 @@ namespace chapter1 {
         spiral::SetScene(scene_test, window);
 
         spiral::InitCamera(camera, 320, 240, window);
-        spiral::CreateSprite(chara, 0, 0);
         spiral::AddPlayer(chara, window);
 
         spiral::Clear(spiral::COLOR_MAGENTA, window);
