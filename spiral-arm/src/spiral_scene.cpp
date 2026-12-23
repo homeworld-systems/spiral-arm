@@ -19,6 +19,8 @@ spiral::Map spiral::GenerateMap (const uint8_t* bytes) {
     uint8_t* terrain = new uint8_t[width * height];
     uint16_t* tiles = new uint16_t[width * height];
 
+    printf("[INFO] Loading tilemap; width: %i, height: %i", width, height);
+
     const uint8_t* terrain_start = bytes + 8;
     const uint8_t* tiles_start = terrain_start + width * height;
     const uint8_t* footer_start = tiles_start + 2 * width * height;
