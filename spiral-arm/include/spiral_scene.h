@@ -59,6 +59,7 @@ namespace spiral {
 
     class Sprite {
 
+        public:
         int x;
         int y;
 
