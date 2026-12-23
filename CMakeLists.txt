@@ -78,7 +78,7 @@ endif()
 if (SPIRAL_ARM_TEST)
 
     if (WIN32)
-        add_executable(spiral_arm_test WIN32 test/main.cpp)
+        add_executable(spiral_arm_test test/main.cpp)
     else()
         add_executable(spiral_arm_test test/main.cpp)
     endif()

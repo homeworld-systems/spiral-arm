@@ -80,10 +80,13 @@ void spiral::DestroyScene (spiral::Scene* &scene) {
 }
 
 void spiral::SetScene (spiral::Scene* &scene, spiral::Window* window) {
-    if (window->scene.has_value()) {
+    if (window->scene) {
         DestroyScene(window->scene.value());
     }
     window->scene = scene;
+    for (int i = 0; i < window->players.size(); i++) {
+        scene->sprites.push_back(window->players[i]);
+    }
     scene->scene_init(window);
 }
 
@@ -98,4 +101,7 @@ void spiral::AddSprite (spiral::Sprite* sprite, spiral::Scene* scene) {
 
 void spiral::AddPlayer (spiral::Sprite* sprite, spiral::Window* window) {
     window->players.push_back(sprite);
+    if (window->scene) {
+        (*window->scene)->sprites.push_back(sprite);
+    }
 }

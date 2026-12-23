@@ -52,6 +52,7 @@ namespace spiral {
         friend bool spiral::Window::update ();
         friend void spiral::CreateScene (spiral::Scene* &scene, int width, int height, spiral::Map* map, void (*init)(spiral::Window*));
         friend void spiral::SetScene (spiral::Scene* &scene, spiral::Window* window);
+        friend void spiral::AddPlayer (spiral::Sprite* sprite, spiral::Window* window);
         friend void spiral::AddSprite (spiral::Sprite* sprite, spiral::Scene* scene);
 
     };
