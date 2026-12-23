@@ -4,6 +4,7 @@
 
 # include <vector>
 # include <unordered_map>
+# include <optional>
 
 # include <SDL3/SDL.h>
 # include <SDL3/SDL_render.h>
