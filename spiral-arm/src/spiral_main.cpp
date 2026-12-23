@@ -107,6 +107,7 @@ void spiral::Window::tick () {
             event_triggers[i].callback(data, this);
         }
     }
+    event_queue.clear();
 
 }
 

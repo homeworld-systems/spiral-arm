@@ -49,8 +49,8 @@ namespace chapter1 {
 
         void scr_chapterswitch (void* data, spiral::Window* window) {
             
-            spiral::SwitchChapter(chapter2::scr_init, chapter2::scr_frame, chapter2::scr_tick, window);
             std::cout << "SDL KEY: " << *(uint32_t*)data << "\n";
+            spiral::SwitchChapter(chapter2::scr_init, chapter2::scr_frame, chapter2::scr_tick, window);
 
         }
 
