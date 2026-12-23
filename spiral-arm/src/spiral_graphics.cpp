@@ -4,10 +4,10 @@
 # include <SDL3_image/SDL_image.h>
 # include <iostream>
 
-spiral::Image spiral::SolidImage (int width, int height, Color color) {
-    Color pixels[width * height];
+spiral::Image* spiral::SolidImage (int width, int height, Color color) {
+    Color* pixels = new Color[width * height];
     std::fill(pixels, pixels + (width * height), color);
-    return spiral::Image(width, height, pixels);
+    return new spiral::Image(width, height, pixels);
 }
 
 spiral::Image* spiral::LoadFromSource (const char* src) {

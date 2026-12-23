@@ -60,14 +60,14 @@ namespace spiral {
     class Sprite {
 
         public:
-        Image texture;
+        Image* texture;
         int x;
         int y;
 
         // std::optional<Collision> collision;
         // std::optional<Statistics> stats;
 
-        Sprite (Image t, int h, int k) : texture(t), x(h), y(k) {}
+        Sprite (Image* t, int h, int k) : texture(t), x(h), y(k) {}
 
     };
 

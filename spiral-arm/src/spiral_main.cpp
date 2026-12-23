@@ -69,7 +69,7 @@ bool spiral::Window::update () {
     if (scene) {
         for (int i = 0; i < (*scene)->sprites.size(); i++) {
             spiral::Sprite* spr = (*scene)->sprites[i];
-            spiral::Blit(spr->x, spr->y, &(spr->texture), true, this);
+            spiral::Blit(spr->x, spr->y, spr->texture, false, this);
             spiral::PrintDebug("Drawing sprite.");
         }
     }
